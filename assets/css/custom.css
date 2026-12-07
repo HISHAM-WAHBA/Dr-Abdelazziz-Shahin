@@ -275,7 +275,7 @@ a:hover { text-decoration: none; }
 *, *::before, *::after { box-sizing: border-box; }
 img { height: auto; max-width: 100%; }
 
-/* Doctor portrait — source image is 177x285, keep it crisp */
+/* Doctor portrait — high-res source 1200x1800, display max 300px (crisp on 2x/3x screens) */
 .hero-photo-wrap { padding: 12px; }
 .hero-photo-wrap img,
 .about-photo img,
@@ -288,6 +288,8 @@ img { height: auto; max-width: 100%; }
   image-rendering: auto;
 }
 .about-photo::before { inset: 10px -10px -10px 10px; }
+/* About page inset copy of the portrait — keep it small, not natural size */
+.concern-img.bg-image-02 .thumb img { display: block; width: 180px; height: auto; }
 
 /* Hero rhythm */
 .hero-medical { padding: 90px 0 100px; }
