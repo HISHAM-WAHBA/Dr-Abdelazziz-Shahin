@@ -496,3 +496,110 @@ p, .hero-desc, .service-card p, .gallery-icon-card p, .about-list li,
 .service-icon-thumb.small i { font-size: 38px; }
 .info-bar-item.bg-image { background-image: linear-gradient(135deg, #0B6E99 0%, #123B54 100%) !important; }
 .request-page-form-wrap.bg-image-02 { background-image: linear-gradient(135deg, #F4F8FB 0%, #E7F1F8 100%) !important; }
+
+/* ============================================================
+   Transparent doctor cut-out (hero / about / expert / team)
+   ============================================================ */
+.hero-photo-wrap img,
+.about-photo img,
+.expert-photo img,
+.team-single-item .thumb img,
+.concern-img .doctor-cutout {
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0,0,0,0) 100%);
+          mask-image: linear-gradient(to bottom, #000 86%, rgba(0,0,0,0) 100%);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Hero: portrait sits directly on the blue gradient, no card frame */
+.hero-photo-wrap {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.hero-photo-wrap img {
+  width: auto;
+  max-width: 100%;
+  max-height: 620px;
+}
+
+/* Soft gradient panels behind the cut-out */
+.about-photo,
+.expert-photo {
+  background: linear-gradient(180deg, #E8F4FB 0%, #F6FBFD 62%, #FFFFFF 100%);
+  border-radius: 24px;
+  padding: 26px 24px 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 420px;
+}
+.about-photo::before { display: none; }
+.expert-section .expert-photo img {
+  width: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+.about-photo img,
+.expert-photo img {
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+}
+
+/* About page: old background-photo block becomes a panel */
+.concern-img.bg-image-02 {
+  background-image: none !important;
+  background: linear-gradient(180deg, #E8F4FB 0%, #F6FBFD 62%, #FFFFFF 100%) !important;
+  border-radius: 24px;
+  padding: 28px 26px 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.concern-img .doctor-cutout {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+}
+
+/* Team card on service details */
+.team-single-item .thumb {
+  background: linear-gradient(180deg, #E8F4FB 0%, #F6FBFD 62%, #FFFFFF 100%);
+  border-radius: 18px 18px 0 0;
+  padding: 22px 20px 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.team-single-item .thumb img {
+  width: auto;
+  max-width: 100%;
+  max-height: 380px;
+}
+
+@media (max-width: 991px) {
+  .hero-photo-wrap img { max-height: 460px; }
+  .about-photo, .expert-photo { min-height: 0; }
+  .about-photo img,
+  .expert-photo img,
+  .concern-img .doctor-cutout { max-height: 460px; }
+}
+@media (max-width: 575px) {
+  .hero-photo-wrap img,
+  .about-photo img,
+  .expert-photo img,
+  .concern-img .doctor-cutout { max-height: 360px; }
+  .concern-img.bg-image-02 { padding: 20px 18px 0; }
+  .team-single-item .thumb img { max-height: 300px; }
+}
